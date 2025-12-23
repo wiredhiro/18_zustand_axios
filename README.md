@@ -1,46 +1,50 @@
-# Getting Started with Create React App
+# Zustand + Axios データ表示アプリ
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React + TypeScript で構築された、Zustand による状態管理と Axios による API 通信のサンプルアプリケーションです。
 
-## Available Scripts
+## 技術スタック
 
-In the project directory, you can run:
+- **React** 18.3.1
+- **TypeScript** 4.9.5
+- **Zustand** 5.0.1 - 軽量な状態管理ライブラリ
+- **Axios** 1.7.7 - HTTP クライアント
 
-### `npm start`
+## 機能
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- JSONPlaceholder API からデータを取得して表示
+- Zustand によるグローバルな状態管理（データ、ローディング状態、エラー）
+- Axios インスタンスによる API 通信の共通設定
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## プロジェクト構成
 
-### `npm test`
+```
+src/
+├── App.tsx            # メインアプリコンポーネント
+├── DataComponent.tsx  # データ表示コンポーネント
+├── useStore.ts        # Zustand ストア定義
+└── axiosInstance.ts   # Axios インスタンス設定
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## セットアップ
 
-### `npm run build`
+```bash
+# 依存関係のインストール
+npm install
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+# 開発サーバーの起動
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+ブラウザで http://localhost:3000 を開いてアプリを確認できます。
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 利用可能なスクリプト
 
-### `npm run eject`
+| コマンド | 説明 |
+|---------|------|
+| `npm start` | 開発サーバーを起動 |
+| `npm test` | テストを実行 |
+| `npm run build` | 本番用ビルドを作成 |
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## 使用 API
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+[JSONPlaceholder](https://jsonplaceholder.typicode.com) の `/posts` エンドポイントを使用しています。
